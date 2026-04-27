@@ -1,0 +1,66 @@
+{
+  "entities": {
+    "User": {
+      "title": "Application User",
+      "description": "Represents a Donor or a Help Center Admin.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase UID" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string", "description": "Nature-themed profile picture URL" },
+        "role": { "type": "string", "enum": ["donor", "admin"] },
+        "tier": { "type": "string", "enum": ["Bronze", "Silver", "Gold"], "description": "Donor tier based on contribution" },
+        "totalDonated": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email", "role"]
+    },
+    "HelpRequest": {
+      "title": "Help Request",
+      "description": "A verified request for aid (food, shelter, etc.) uploaded by an Admin.",
+      "type": "object",
+      "properties": {
+        "requestId": { "type": "string" },
+        "adminId": { "type": "string", "description": "ID of the admin who verified this" },
+        "requesterName": { "type": "string", "description": "Name of the person in need" },
+        "type": { "type": "string", "enum": ["Education", "Food", "Shelter", "Clothing"] },
+        "description": { "type": "string" },
+        "proofUrl": { "type": "string", "description": "URL to proof document/photo" },
+        "status": { "type": "string", "enum": ["pending", "verified", "funded", "completed"] },
+        "goalAmount": { "type": "number" },
+        "currentAmount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["requestId", "adminId", "type", "goalAmount", "status"]
+    },
+    "Donation": {
+      "title": "Donation",
+      "description": "A financial contribution from a donor to a specific help request.",
+      "type": "object",
+      "properties": {
+        "donationId": { "type": "string" },
+        "donorId": { "type": "string" },
+        "requestId": { "type": "string" },
+        "amount": { "type": "number" },
+        "status": { "type": "string", "enum": ["success", "pending"] },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["donationId", "donorId", "requestId", "amount"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "User profiles and donation stats"
+    },
+    "helpRequests/{requestId}": {
+      "schema": "HelpRequest",
+      "description": "Aid requests captured at Help Centers"
+    },
+    "helpRequests/{requestId}/donations/{donationId}": {
+      "schema": "Donation",
+      "description": "Individual contributions to a request"
+    }
+  }
+}

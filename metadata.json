@@ -1,0 +1,13 @@
+{
+  "name": "Samvedana",
+  "description": "A trusted bridge between donors and the underprivileged, facilitating verified help requests through community centers with transparent tracking and AI assistance.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "AI Chatbots",
+    "Real-time Tracking",
+    "Community Coordination"
+  ]
+}
